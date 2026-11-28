@@ -1,0 +1,7 @@
+{
+  "name": "clone-tabnew-ia",
+  // Mesma imagem que o Codespaces já usava por padrão, fixada na versão principal.
+  "image": "mcr.microsoft.com/devcontainers/universal:6",
+  // Roda uma vez sempre que o contêiner é criado ou reconstruído.
+  "postCreateCommand": "bash .devcontainer/setup.sh"
+}
