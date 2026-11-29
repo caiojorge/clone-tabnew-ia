@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Confetti from "./confetti";
 
@@ -24,11 +25,23 @@ async function getTotalContents() {
   }
 }
 
-export default async function Home() {
+async function TotalContents() {
   // Renderiza a cada acesso, nunca no build.
   await connection();
   const total = await getTotalContents();
 
+  if (total === null) {
+    return "Não foi possível consultar o total de conteúdos publicados agora.";
+  }
+
+  return (
+    <>
+      <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no TabNews
+    </>
+  );
+}
+
+export default function Home() {
   return (
     <main>
       <Confetti />
@@ -38,13 +51,10 @@ export default async function Home() {
         trabalha com tecnologia e precisa consumir conteúdos com valor concreto
       </p>
       <p>
-        {total === null ? (
-          "Não foi possível consultar o total de conteúdos publicados agora."
-        ) : (
-          <>
-            <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no TabNews
-          </>
-        )}
+        {/* O restante da página é enviado sem esperar pela API. */}
+        <Suspense fallback="Consultando o total de conteúdos…">
+          <TotalContents />
+        </Suspense>
       </p>
       <p>
         <a href="https://www.tabnews.com.br">Acessar o site oficial do TabNews</a>
