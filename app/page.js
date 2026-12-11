@@ -15,7 +15,9 @@ async function getTotalContents() {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    const total = Number(response.headers.get("x-pagination-total-rows") ?? NaN);
+    const total = Number(
+      response.headers.get("x-pagination-total-rows") ?? NaN,
+    );
     if (!Number.isInteger(total)) throw new Error("total ausente na resposta");
 
     return total;
@@ -36,7 +38,8 @@ async function TotalContents() {
 
   return (
     <>
-      <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no TabNews
+      <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no
+      TabNews
     </>
   );
 }
@@ -47,8 +50,9 @@ export default function Home() {
       <Confetti />
       <h1>Em construção</h1>
       <p>
-        Estamos nesse exato momento reconstruíndo o TabNews, um lugar na internet para quem
-        trabalha com tecnologia e precisa consumir conteúdos com valor concreto
+        Estamos nesse exato momento reconstruíndo o TabNews, um lugar na
+        internet para quem trabalha com tecnologia e precisa consumir conteúdos
+        com valor concreto
       </p>
       <p>
         {/* O restante da página é enviado sem esperar pela API. */}
@@ -57,7 +61,9 @@ export default function Home() {
         </Suspense>
       </p>
       <p>
-        <a href="https://www.tabnews.com.br">Acessar o site oficial do TabNews</a>
+        <a href="https://www.tabnews.com.br">
+          Acessar o site oficial do TabNews
+        </a>
       </p>
     </main>
   );
