@@ -48,7 +48,7 @@ export default function Home() {
   return (
     <main>
       <Confetti />
-      <h1>Em construção</h1>
+      <h1>Home quebrada</h1>
       <p>
         Estamos nesse exato momento reconstruíndo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
